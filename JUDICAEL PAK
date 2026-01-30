@@ -1,0 +1,691 @@
+ 1. Structure du projet  
+Arborescence minimale :
+
+text
+src/
+  main.jsx
+  App.jsx
+  data/
+    products.js
+    news.js
+    posts.js
+    team.js
+    investments.js
+    user.js
+  components/
+    Layout.jsx
+    Navbar.jsx
+    Countdown.jsx
+    ProductCard.jsx
+  pages/
+    Home.jsx
+    Order.jsx
+    News.jsx
+    Posts.jsx
+    Team.jsx
+    Me.jsx
+    Legal.jsx
+2. Données simulées (mock)
+src/data/products.js
+
+js
+// src/data/products.js
+export const products = [
+  {
+    id: 1,
+    name: "Solek Welfare Product 1",
+    cycleDays: 7,
+    dailyIncome: 50016,
+    bonusDaily: 408,
+    price: 47500,
+    promotion: {
+      label: "Limiter les remises",
+      endsAt: "2026-02-10T23:59:59Z",
+      discountType: "percentage",
+      discountValue: 5
+    },
+    status: "normal" // normal | expired
+  },
+  {
+    id: 2,
+    name: "Solek Welfare Product 2",
+    cycleDays: 7,
+    dailyIncome: 30000,
+    bonusDaily: 0,
+    price: 30000,
+    promotion: null,
+    status: "expired"
+  }
+];
+src/data/user.js
+
+js
+// src/data/user.js
+export const currentUser = {
+  id: 1,
+  fullName: "Jean Kaboré",
+  email: "jean@example.com",
+  phone: "+22670000000",
+  balance: 150000,
+  language: "fr",
+};
+src/data/investments.js
+
+js
+// src/data/investments.js
+export const investments = [
+  {
+    id: 1,
+    date: "2026-01-20",
+    productName: "Solek Welfare Product 1",
+    amount: 47500,
+    generatedIncome: 120000,
+    status: "en cours"
+  },
+  {
+    id: 2,
+    date: "2025-12-01",
+    productName: "Solek Welfare Product 2",
+    amount: 30000,
+    generatedIncome: 350112,
+    status: "terminé"
+  }
+];
+src/data/news.js
+
+js
+// src/data/news.js
+export const news = [
+  {
+    id: 1,
+    title: "Lancement de la nouvelle plateforme d’investissement",
+    date: "2026-01-10",
+    summary: "Découverte des nouveaux produits à revenu quotidien en FCFA.",
+    content: "Contenu complet de l’actualité..."
+  }
+];
+src/data/posts.js
+
+js
+// src/data/posts.js
+export const posts = [
+  {
+    id: 1,
+    title: "Comment investir avec un petit capital",
+    date: "2026-01-05",
+    summary: "Les bases pour démarrer avec 10 000 FCFA.",
+    content: "Article pédagogique sur l’investissement..."
+  }
+];
+src/data/team.js
+
+js
+// src/data/team.js
+export const team = [
+  {
+    id: 1,
+    name: "Awa Traoré",
+    role: "Directrice Générale",
+    photo: null,
+    bio: "Spécialiste en finance et investissement en Afrique de l’Ouest."
+  },
+  {
+    id: 2,
+    name: "Issa Ouédraogo",
+    role: "Responsable Produits",
+    photo: null,
+    bio: "Conçoit les produits d’investissement à revenu quotidien."
+  }
+];
+3. Entrée principale et routing
+src/main.jsx
+
+jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+);
+src/App.jsx
+
+jsx
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Order from "./pages/Order";
+import News from "./pages/News";
+import Posts from "./pages/Posts";
+import Team from "./pages/Team";
+import Me from "./pages/Me";
+import Legal from "./pages/Legal";
+
+const App = () => {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/order" element={<Order />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/posts" element={<Posts />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/me" element={<Me />} />
+        <Route path="/legal" element={<Legal />} />
+      </Routes>
+    </Layout>
+  );
+};
+
+export default App;
+4. Layout, Navbar, compte à rebours
+src/components/Layout.jsx
+
+jsx
+import React from "react";
+import Navbar from "./Navbar";
+
+const Layout = ({ children }) => {
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      <Navbar />
+      <main className="flex-1 container mx-auto px-4 py-6">
+        {children}
+      </main>
+      <footer className="border-t mt-8 py-4 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} Plateforme d’investissement Burkina Faso.
+      </footer>
+    </div>
+  );
+};
+
+export default Layout;
+src/components/Navbar.jsx
+
+jsx
+import React from "react";
+import { NavLink } from "react-router-dom";
+
+const linkClass = ({ isActive }) =>
+  `px-3 py-2 rounded text-sm font-medium ${
+    isActive ? "bg-emerald-600 text-white" : "text-slate-700 hover:bg-slate-200"
+  }`;
+
+const Navbar = () => {
+  return (
+    <nav className="bg-white border-b">
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="font-bold text-emerald-700">
+          Invest BF
+        </div>
+        <div className="flex space-x-2">
+          <NavLink to="/" className={linkClass}>
+            Accueil
+          </NavLink>
+          <NavLink to="/order" className={linkClass}>
+            Revenu
+          </NavLink>
+          <NavLink to="/news" className={linkClass}>
+            Actualités
+          </NavLink>
+          <NavLink to="/posts" className={linkClass}>
+            Articles
+          </NavLink>
+          <NavLink to="/team" className={linkClass}>
+            Équipe
+          </NavLink>
+          <NavLink to="/me" className={linkClass}>
+            Moi
+          </NavLink>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
+src/components/Countdown.jsx
+
+jsx
+import React, { useEffect, useState } from "react";
+
+const getRemaining = (target) => {
+  const diff = new Date(target).getTime() - Date.now();
+  if (diff <= 0) return null;
+  const seconds = Math.floor(diff / 1000);
+  const days = Math.floor(seconds / (3600 * 24));
+  const hours = Math.floor((seconds % (3600 * 24)) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+  return { days, hours, minutes, secs };
+};
+
+const Countdown = ({ targetDate }) => {
+  const [remaining, setRemaining] = useState(() => getRemaining(targetDate));
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRemaining(getRemaining(targetDate));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  if (!remaining) {
+    return <span className="text-xs text-red-600">Promotion expirée</span>;
+  }
+
+  const { days, hours, minutes, secs } = remaining;
+
+  return (
+    <div className="text-xs text-emerald-700 font-semibold">
+      Promo se termine dans : {days}j {hours}h {minutes}m {secs}s
+    </div>
+  );
+};
+
+export default Countdown;
+5. Carte produit avec calcul des revenus
+src/components/ProductCard.jsx
+
+jsx
+import React from "react";
+import Countdown from "./Countdown";
+
+const formatFcfa = (value) =>
+  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(value) + " FCFA";
+
+const ProductCard = ({ product, onInvest }) => {
+  const {
+    id,
+    name,
+    cycleDays,
+    dailyIncome,
+    bonusDaily,
+    price,
+    promotion,
+    status
+  } = product;
+
+  const dailyTotal = dailyIncome + (bonusDaily || 0);
+  const totalCycle = dailyTotal * cycleDays;
+  const isExpired = status === "expired";
+
+  return (
+    <div
+      className={`border rounded-lg p-4 bg-white shadow-sm ${
+        isExpired ? "opacity-60" : ""
+      }`}
+    >
+      <div className="flex justify-between items-center mb-2">
+        <h3 className="font-semibold text-slate-800">{name}</h3>
+        <span
+          className={`text-xs px-2 py-1 rounded ${
+            isExpired
+              ? "bg-slate-200 text-slate-700"
+              : "bg-emerald-100 text-emerald-800"
+          }`}
+        >
+          {isExpired ? "Expiré" : "Normal"}
+        </span>
+      </div>
+
+      <div className="text-sm text-slate-700 space-y-1 mb-3">
+        <p>Cycle d’investissement : {cycleDays} jours</p>
+        <p>Revenu quotidien : {formatFcfa(dailyIncome)}</p>
+        {bonusDaily > 0 && <p>Bonus quotidien : {formatFcfa(bonusDaily)}</p>}
+        <p className="font-semibold">
+          Total quotidien : {formatFcfa(dailyTotal)}
+        </p>
+        <p>Revenu total (cycle) : {formatFcfa(totalCycle)}</p>
+        <p className="font-semibold text-emerald-700">
+          Prix d’investissement : {formatFcfa(price)}
+        </p>
+      </div>
+
+      {promotion && (
+        <div className="mb-3 p-2 rounded bg-amber-50 border border-amber-200">
+          <div className="text-xs font-semibold text-amber-800">
+            {promotion.label || "Promotion en cours"}
+          </div>
+          <Countdown targetDate={promotion.endsAt} />
+        </div>
+      )}
+
+      <button
+        disabled={isExpired}
+        onClick={() => !isExpired && onInvest(id)}
+        className={`w-full mt-2 py-2 rounded text-sm font-semibold ${
+          isExpired
+            ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+            : "bg-emerald-600 text-white hover:bg-emerald-700"
+        }`}
+      >
+        {isExpired ? "Produit expiré" : "Investir"}
+      </button>
+    </div>
+  );
+};
+
+export default ProductCard;
+6. Pages
+6.1 Accueil (/)
+src/pages/Home.jsx
+
+jsx
+import React from "react";
+import { Link } from "react-router-dom";
+
+const Home = () => {
+  return (
+    <div className="space-y-6">
+      <section className="bg-emerald-50 border border-emerald-100 rounded-lg p-6">
+        <h1 className="text-2xl font-bold text-emerald-800 mb-2">
+          Bienvenue dans l’entreprise la plus légale et la plus rentable du Burkina Faso !
+        </h1>
+        <p className="text-slate-700">
+          Plateforme d’investissement en ligne offrant des produits à revenu quotidien en FCFA pour les particuliers au Burkina Faso.
+        </p>
+        <div className="mt-4">
+          <Link
+            to="/order"
+            className="inline-block bg-emerald-600 text-white px-4 py-2 rounded text-sm font-semibold hover:bg-emerald-700"
+          >
+            Découvrir les produits d’investissement
+          </Link>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-semibold text-slate-800 mb-2">
+          Produits phares
+        </h2>
+        <p className="text-sm text-slate-600">
+          Consultez la section Revenu pour voir tous les produits disponibles et leurs revenus quotidiens.
+        </p>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
+6.2 Revenu (/order)
+src/pages/Order.jsx
+
+jsx
+import React, { useState } from "react";
+import { products } from "../data/products";
+import { currentUser } from "../data/user";
+import ProductCard from "../components/ProductCard";
+
+const Order = () => {
+  const [userBalance, setUserBalance] = useState(currentUser.balance);
+  const [message, setMessage] = useState(null);
+
+  const handleInvest = (productId) => {
+    const product = products.find((p) => p.id === productId);
+    if (!product) return;
+
+    if (userBalance < product.price) {
+      setMessage("Solde insuffisant pour investir sur ce produit.");
+      return;
+    }
+
+    // Simulation : on débite le solde et on affiche un résumé
+    const newBalance = userBalance - product.price;
+    setUserBalance(newBalance);
+
+    const dailyTotal = product.dailyIncome + (product.bonusDaily || 0);
+    const totalCycle = dailyTotal * product.cycleDays;
+
+    setMessage(
+      `Investissement confirmé sur "${product.name}". Montant: ${product.price.toLocaleString("fr-FR")} FCFA, durée: ${product.cycleDays} jours, revenu total estimé: ${totalCycle.toLocaleString("fr-FR")} FCFA.`
+    );
+  };
+
+  return (
+    <div className="space-y-4">
+      <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-800">Produits d’investissement</h1>
+          <p className="text-sm text-slate-600">
+            Sélectionnez un produit pour investir et générer un revenu quotidien en FCFA.
+          </p>
+        </div>
+        <div className="bg-white border rounded-lg px-4 py-2 text-sm">
+          <div className="font-semibold text-slate-700">Solde disponible</div>
+          <div className="text-emerald-700 text-lg font-bold">
+            {userBalance.toLocaleString("fr-FR")} FCFA
+          </div>
+        </div>
+      </header>
+
+      <p className="text-sm text-slate-600">
+        Bienvenue dans l’entreprise la plus légale et la plus rentable du Burkina Faso !
+      </p>
+
+      {message && (
+        <div className="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded p-3">
+          {message}
+        </div>
+      )}
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
+        {products.map((prod) => (
+          <ProductCard
+            key={prod.id}
+            product={prod}
+            onInvest={handleInvest}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Order;
+6.3 Actualités (/news)
+src/pages/News.jsx
+
+jsx
+import React from "react";
+import { news } from "../data/news";
+
+const News = () => {
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-slate-800 mb-4">Actualités</h1>
+      <div className="space-y-4">
+        {news.map((item) => (
+          <article
+            key={item.id}
+            className="bg-white border rounded-lg p-4 shadow-sm"
+          >
+            <h2 className="text-lg font-semibold text-slate-800">
+              {item.title}
+            </h2>
+            <p className="text-xs text-slate-500 mb-2">{item.date}</p>
+            <p className="text-sm text-slate-700 mb-2">{item.summary}</p>
+            <p className="text-xs text-slate-500">
+              {item.content}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default News;
+6.4 Articles (/posts)
+src/pages/Posts.jsx
+
+jsx
+import React from "react";
+import { posts } from "../data/posts";
+
+const Posts = () => {
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-slate-800 mb-4">Articles</h1>
+      <div className="space-y-4">
+        {posts.map((item) => (
+          <article
+            key={item.id}
+            className="bg-white border rounded-lg p-4 shadow-sm"
+          >
+            <h2 className="text-lg font-semibold text-slate-800">
+              {item.title}
+            </h2>
+            <p className="text-xs text-slate-500 mb-2">{item.date}</p>
+            <p className="text-sm text-slate-700 mb-2">{item.summary}</p>
+            <p className="text-xs text-slate-500">
+              {item.content}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Posts;
+6.5 Équipe (/team)
+src/pages/Team.jsx
+
+jsx
+import React from "react";
+import { team } from "../data/team";
+
+const Team = () => {
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-slate-800 mb-4">Notre équipe</h1>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {team.map((member) => (
+          <div
+            key={member.id}
+            className="bg-white border rounded-lg p-4 shadow-sm flex flex-col items-center text-center"
+          >
+            <div className="w-16 h-16 rounded-full bg-slate-200 mb-3" />
+            <h2 className="font-semibold text-slate-800">{member.name}</h2>
+            <p className="text-xs text-emerald-700 mb-1">{member.role}</p>
+            <p className="text-xs text-slate-600">{member.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Team;
+6.6 Moi (/me)
+src/pages/Me.jsx
+
+jsx
+import React from "react";
+import { currentUser } from "../data/user";
+import { investments } from "../data/investments";
+
+const Me = () => {
+  return (
+    <div className="space-y-6">
+      <section className="bg-white border rounded-lg p-4 shadow-sm">
+        <h1 className="text-xl font-bold text-slate-800 mb-3">
+          Mon profil
+        </h1>
+        <div className="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div>
+            <p><span className="font-semibold">Nom :</span> {currentUser.fullName}</p>
+            <p><span className="font-semibold">Email :</span> {currentUser.email}</p>
+            <p><span className="font-semibold">Téléphone :</span> {currentUser.phone}</p>
+          </div>
+          <div>
+            <p>
+              <span className="font-semibold">Solde :</span>{" "}
+              {currentUser.balance.toLocaleString("fr-FR")} FCFA
+            </p>
+            <p><span className="font-semibold">Langue :</span> Français</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white border rounded-lg p-4 shadow-sm">
+        <h2 className="text-lg font-semibold text-slate-800 mb-3">
+          Historique des investissements
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-xs md:text-sm">
+            <thead>
+              <tr className="bg-slate-100 text-slate-700">
+                <th className="px-2 py-2 text-left">Date</th>
+                <th className="px-2 py-2 text-left">Produit</th>
+                <th className="px-2 py-2 text-right">Montant investi</th>
+                <th className="px-2 py-2 text-right">Revenu généré</th>
+                <th className="px-2 py-2 text-left">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {investments.map((inv) => (
+                <tr key={inv.id} className="border-t">
+                  <td className="px-2 py-2">{inv.date}</td>
+                  <td className="px-2 py-2">{inv.productName}</td>
+                  <td className="px-2 py-2 text-right">
+                    {inv.amount.toLocaleString("fr-FR")} FCFA
+                  </td>
+                  <td className="px-2 py-2 text-right">
+                    {inv.generatedIncome.toLocaleString("fr-FR")} FCFA
+                  </td>
+                  <td className="px-2 py-2">{inv.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-white border rounded-lg p-4 shadow-sm">
+        <h2 className="text-lg font-semibold text-slate-800 mb-2">
+          Paramètres du compte
+        </h2>
+        <p className="text-xs text-slate-600">
+          Ici, tu pourras plus tard connecter la vraie API pour changer le mot de passe, la langue ou les moyens de paiement.
+        </p>
+      </section>
+    </div>
+  );
+};
+
+export default Me;
+6.7 Mentions légales (/legal)
+src/pages/Legal.jsx
+
+jsx
+import React from "react";
+
+const Legal = () => {
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold text-slate-800">
+        Mentions légales & Avertissement
+      </h1>
+      <p className="text-sm text-slate-700">
+        Ce site est une plateforme d’investissement en ligne destinée aux particuliers au Burkina Faso. Les montants affichés sont en FCFA.
+      </p>
+      <p className="text-sm text-slate-700">
+        L’investissement comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Avant d’investir, assurez-vous de bien comprendre les produits proposés.
+      </p>
+      <p className="text-xs text-slate-500">
+        (À compléter avec le texte légal final du client, raison sociale, adresse, numéro RCCM, etc.)
+      </p>
+    </div>
+  );
+};
+
+export default Legal;                                                              
